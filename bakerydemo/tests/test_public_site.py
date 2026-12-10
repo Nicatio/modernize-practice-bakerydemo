@@ -192,7 +192,7 @@ class SearchTests(SiteTestCase):
                 self.assertEqual(response.status_code, 200)
 
     def test_search_records_query_hit(self):
-        from wagtail.search.models import Query
+        from wagtail.contrib.search_promotions.models import Query
         self.client.get('/search/', {'q': 'sourdough-test'})
         self.assertEqual(Query.get('sourdough-test').daily_hits.count(), 1)
 
