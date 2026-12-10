@@ -1,5 +1,22 @@
 # Wagtail demo project
 
+![The Wagtail Bakery home page](docs/screenshots/home.jpg)
+
+<table>
+  <tr>
+    <td width="40%"><img src="docs/screenshots/breads.jpg" alt="Breads index with origin and type"></td>
+    <td width="40%"><img src="docs/screenshots/location.jpg" alt="Location page with opening hours"></td>
+    <td width="20%"><img src="docs/screenshots/home-mobile.jpg" alt="Home page on a phone-sized screen"></td>
+  </tr>
+  <tr>
+    <td align="center">Breads index</td>
+    <td align="center">Location with opening hours</td>
+    <td align="center">Phone width</td>
+  </tr>
+</table>
+
+<sub>Screenshots of the example site as loaded by `load_initial_data` (Wagtail 8.1, Django 6.1, Bootstrap 5), taken at 1280 px and 390 px wide.</sub>
+
 This is a demonstration project for the amazing [Wagtail CMS](https://github.com/wagtail/wagtail).
 
 The demo site is designed to provide examples of common features and recipes to introduce you to Wagtail development. Beyond the code, it will also let you explore the admin / editorial interface of the CMS.
