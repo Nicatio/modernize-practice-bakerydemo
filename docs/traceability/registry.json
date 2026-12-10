@@ -1,0 +1,807 @@
+{
+ "schema": 1,
+ "_comment": "Source of truth for the feature - code - test mapping. Edit together with the code/tests; `python3 tools/harness.py validate` checks it. IDs are never deleted or reused: retire them (status: retired).",
+ "features": {
+  "F-ADMIN-001": {
+   "name": "로그인과 접근 차단",
+   "status": "active",
+   "code": [
+    "bakerydemo/urls.py"
+   ]
+  },
+  "F-ADMIN-002": {
+   "name": "페이지 탐색과 편집 화면 열기",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py",
+    "bakerydemo/blog/models.py",
+    "bakerydemo/breads/models.py",
+    "bakerydemo/locations/models.py"
+   ]
+  },
+  "F-ADMIN-003": {
+   "name": "역할별 권한",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/fixtures/*"
+   ]
+  },
+  "F-ADMIN-004": {
+   "name": "편집 → 게시 → 공개 화면 반영 (핵심 연계 흐름)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py",
+    "bakerydemo/blog/models.py",
+    "bakerydemo/breads/models.py",
+    "bakerydemo/locations/models.py"
+   ]
+  },
+  "F-ADMIN-005": {
+   "name": "사용자 정의 메뉴와 목록 화면",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/wagtail_hooks.py"
+   ]
+  },
+  "F-ADMIN-006": {
+   "name": "스니펫 · 참조 데이터 관리와 공개 화면 반영",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/wagtail_hooks.py",
+    "bakerydemo/base/models.py::People",
+    "bakerydemo/base/models.py::FooterText",
+    "bakerydemo/breads/models.py::Country",
+    "bakerydemo/breads/models.py::BreadType",
+    "bakerydemo/breads/models.py::BreadIngredient"
+   ]
+  },
+  "F-ADMIN-007": {
+   "name": "이미지 · 문서 · 컬렉션 관리",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::GalleryPage"
+   ]
+  },
+  "F-ADMIN-008": {
+   "name": "검색 프로모션 · 리다이렉트 · 사이트 · 폼 접수 화면",
+   "status": "active",
+   "code": [
+    "bakerydemo/search/views.py::search",
+    "bakerydemo/urls.py"
+   ]
+  },
+  "F-API-001": {
+   "name": "페이지 목록·상세",
+   "status": "active",
+   "code": [
+    "bakerydemo/api.py",
+    "bakerydemo/urls.py"
+   ]
+  },
+  "F-API-002": {
+   "name": "이미지·문서 엔드포인트",
+   "status": "active",
+   "code": [
+    "bakerydemo/api.py",
+    "bakerydemo/urls.py"
+   ]
+  },
+  "F-API-003": {
+   "name": "API 경로 규칙",
+   "status": "active",
+   "code": [
+    "bakerydemo/api.py",
+    "bakerydemo/urls.py"
+   ]
+  },
+  "F-BLOG-001": {
+   "name": "블로그 목록",
+   "status": "active",
+   "code": [
+    "bakerydemo/blog/models.py::BlogIndexPage",
+    "bakerydemo/blog/models.py::BlogPage",
+    "bakerydemo/blog/models.py::BlogPeopleRelationship",
+    "bakerydemo/base/models.py::People",
+    "bakerydemo/templates/blog/blog_index_page.html",
+    "bakerydemo/templates/base/include/header-index.html"
+   ]
+  },
+  "F-BLOG-002": {
+   "name": "목록의 태그 모음",
+   "status": "active",
+   "code": [
+    "bakerydemo/blog/models.py::BlogIndexPage",
+    "bakerydemo/blog/models.py::BlogPage",
+    "bakerydemo/blog/models.py::BlogPageTag",
+    "bakerydemo/templates/blog/blog_index_page.html"
+   ]
+  },
+  "F-BLOG-003": {
+   "name": "태그 보관함",
+   "status": "active",
+   "code": [
+    "bakerydemo/blog/models.py::BlogIndexPage",
+    "bakerydemo/blog/models.py::BlogPageTag",
+    "bakerydemo/templates/blog/blog_index_page.html"
+   ]
+  },
+  "F-BLOG-004": {
+   "name": "글 상세",
+   "status": "active",
+   "code": [
+    "bakerydemo/blog/models.py::BlogPage",
+    "bakerydemo/blog/models.py::BlogPageTag",
+    "bakerydemo/blog/models.py::BlogPeopleRelationship",
+    "bakerydemo/templates/blog/blog_page.html",
+    "bakerydemo/templates/base/include/header-hero.html"
+   ]
+  },
+  "F-BREAD-001": {
+   "name": "빵 목록",
+   "status": "active",
+   "code": [
+    "bakerydemo/breads/models.py::BreadsIndexPage",
+    "bakerydemo/templates/breads/breads_index_page.html"
+   ]
+  },
+  "F-BREAD-002": {
+   "name": "빵 목록 페이지 나누기(12개씩)",
+   "status": "active",
+   "code": [
+    "bakerydemo/breads/models.py::BreadsIndexPage",
+    "bakerydemo/templates/includes/pagination.html",
+    "bakerydemo/templates/breads/breads_index_page.html"
+   ]
+  },
+  "F-BREAD-003": {
+   "name": "빵 상세",
+   "status": "active",
+   "code": [
+    "bakerydemo/breads/models.py::BreadPage",
+    "bakerydemo/breads/models.py::Country",
+    "bakerydemo/breads/models.py::BreadType",
+    "bakerydemo/breads/models.py::BreadIngredient",
+    "bakerydemo/templates/breads/bread_page.html"
+   ]
+  },
+  "F-FORM-001": {
+   "name": "폼 표시",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::FormPage",
+    "bakerydemo/base/models.py::FormField",
+    "bakerydemo/templates/base/form_page.html"
+   ]
+  },
+  "F-FORM-002": {
+   "name": "문의 제출 성공",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::FormPage",
+    "bakerydemo/base/models.py::FormField",
+    "bakerydemo/templates/base/form_page_landing.html",
+    "bakerydemo/templates/base/form_page.html"
+   ]
+  },
+  "F-FORM-003": {
+   "name": "문의 입력 검증",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::FormPage",
+    "bakerydemo/base/models.py::FormField",
+    "bakerydemo/templates/base/form_page.html"
+   ]
+  },
+  "F-GALLERY-001": {
+   "name": "갤러리 이미지 목록",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::GalleryPage",
+    "bakerydemo/base/templatetags/gallery_tags.py",
+    "bakerydemo/templates/base/gallery_page.html",
+    "bakerydemo/templates/tags/gallery.html"
+   ]
+  },
+  "F-HOME-001": {
+   "name": "영웅 영역(이미지·문구·CTA 링크)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::HomePage",
+    "bakerydemo/templates/base/home_page.html",
+    "bakerydemo/templates/base/include/header-hero.html"
+   ]
+  },
+  "F-HOME-002": {
+   "name": "홍보(Promo) 영역",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::HomePage",
+    "bakerydemo/templates/base/home_page.html"
+   ]
+  },
+  "F-HOME-003": {
+   "name": "홈 본문(StreamField)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::HomePage",
+    "bakerydemo/templates/base/home_page.html",
+    "bakerydemo/base/blocks.py",
+    "bakerydemo/templates/blocks/*.html"
+   ]
+  },
+  "F-HOME-004": {
+   "name": "추천 섹션 3개(Breads · Locations · Blog)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::HomePage",
+    "bakerydemo/templates/base/home_page.html"
+   ]
+  },
+  "F-LOCATION-001": {
+   "name": "위치 목록",
+   "status": "active",
+   "code": [
+    "bakerydemo/locations/models.py::LocationsIndexPage",
+    "bakerydemo/templates/locations/locations_index_page.html"
+   ]
+  },
+  "F-LOCATION-002": {
+   "name": "위치 상세(주소·본문·지도 좌표)",
+   "status": "active",
+   "code": [
+    "bakerydemo/locations/models.py::LocationPage",
+    "bakerydemo/templates/locations/location_page.html",
+    "bakerydemo/settings/base.py::GOOGLE_MAP_API_KEY"
+   ]
+  },
+  "F-LOCATION-003": {
+   "name": "영업시간 표시",
+   "status": "active",
+   "code": [
+    "bakerydemo/locations/models.py::LocationPage",
+    "bakerydemo/locations/models.py::LocationOperatingHours",
+    "bakerydemo/locations/models.py::OperatingHours",
+    "bakerydemo/locations/choices.py",
+    "bakerydemo/templates/locations/location_page.html"
+   ]
+  },
+  "F-LOCATION-004": {
+   "name": "\"지금 영업 중\" 표시",
+   "status": "active",
+   "code": [
+    "bakerydemo/locations/models.py::LocationPage",
+    "bakerydemo/locations/models.py::LocationOperatingHours",
+    "bakerydemo/locations/models.py::OperatingHours",
+    "bakerydemo/templates/locations/location_page.html"
+   ]
+  },
+  "F-NAV-001": {
+   "name": "상단 메뉴",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/templatetags/navigation_tags.py::get_site_root",
+    "bakerydemo/base/templatetags/navigation_tags.py::top_menu",
+    "bakerydemo/base/templatetags/navigation_tags.py::has_menu_children",
+    "bakerydemo/templates/tags/top_menu.html",
+    "bakerydemo/templates/includes/header.html"
+   ]
+  },
+  "F-NAV-002": {
+   "name": "하위 메뉴(드롭다운)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/templatetags/navigation_tags.py::top_menu_children",
+    "bakerydemo/base/templatetags/navigation_tags.py::has_menu_children",
+    "bakerydemo/templates/tags/top_menu.html",
+    "bakerydemo/templates/tags/top_menu_children.html"
+   ]
+  },
+  "F-NAV-003": {
+   "name": "이동 경로(Breadcrumbs)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/templatetags/navigation_tags.py::breadcrumbs",
+    "bakerydemo/templates/tags/breadcrumbs.html"
+   ]
+  },
+  "F-NAV-004": {
+   "name": "푸터 문구",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/templatetags/navigation_tags.py::get_footer_text",
+    "bakerydemo/base/models.py::FooterText",
+    "bakerydemo/templates/base/include/footer_text.html",
+    "bakerydemo/templates/includes/footer.html"
+   ]
+  },
+  "F-NAV-005": {
+   "name": "헤더 검색 폼",
+   "status": "active",
+   "code": [
+    "bakerydemo/templates/includes/header.html",
+    "bakerydemo/search/views.py::search"
+   ]
+  },
+  "F-NAV-006": {
+   "name": "알림 메시지 표시",
+   "status": "active",
+   "code": [
+    "bakerydemo/templates/includes/messages.html",
+    "bakerydemo/blog/models.py::BlogIndexPage"
+   ]
+  },
+  "F-NAV-007": {
+   "name": "없는 주소 → 404 화면",
+   "status": "active",
+   "code": [
+    "bakerydemo/templates/404.html",
+    "bakerydemo/templates/500.html"
+   ]
+  },
+  "F-NAV-008": {
+   "name": "사이트맵",
+   "status": "active",
+   "code": [
+    "bakerydemo/urls.py"
+   ]
+  },
+  "F-NAV-009": {
+   "name": "반응형 레이아웃(좁은 화면)",
+   "status": "active",
+   "code": [
+    "bakerydemo/templates/base.html",
+    "bakerydemo/templates/includes/head.html",
+    "bakerydemo/templates/includes/header.html",
+    "bakerydemo/templates/includes/pagination.html",
+    "bakerydemo/templates/tags/breadcrumbs.html",
+    "bakerydemo/static/css/main.css",
+    "bakerydemo/static/css/bootstrap.min.css",
+    "bakerydemo/static/js/bootstrap.bundle.min.js"
+   ]
+  },
+  "F-OPS-001": {
+   "name": "예제 데이터 적재 명령 `load_initial_data`",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/management/commands/load_initial_data.py",
+    "bakerydemo/base/fixtures/*"
+   ]
+  },
+  "F-OPS-002": {
+   "name": "정적 파일과 미디어 제공",
+   "status": "active",
+   "code": [
+    "bakerydemo/static/*",
+    "bakerydemo/settings/production.py",
+    "Dockerfile"
+   ]
+  },
+  "F-OPS-003": {
+   "name": "운영 설정(환경변수)",
+   "status": "active",
+   "code": [
+    "bakerydemo/settings/production.py",
+    "bakerydemo/wsgi.py",
+    "Dockerfile",
+    "docker-compose.yml",
+    "docker-entrypoint.sh",
+    "requirements/production.txt",
+    "Procfile",
+    "app.json",
+    "runtime.txt",
+    "bakerydemo/settings/local.py*"
+   ]
+  },
+  "F-OPS-004": {
+   "name": "기존 DB의 판 올림 보존",
+   "status": "active",
+   "code": [
+    "bakerydemo/*/migrations/*.py",
+    "requirements/base.txt",
+    "requirements/lock-2026.txt"
+   ]
+  },
+  "F-PAGE-001": {
+   "name": "표준 페이지(About)",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/models.py::StandardPage",
+    "bakerydemo/templates/base/standard_page.html",
+    "bakerydemo/templates/base/include/header.html"
+   ]
+  },
+  "F-PAGE-002": {
+   "name": "본문 블록(StreamField) 5종",
+   "status": "active",
+   "code": [
+    "bakerydemo/base/blocks.py",
+    "bakerydemo/templates/blocks/*.html"
+   ]
+  },
+  "F-PAGE-003": {
+   "name": "게시 상태가 공개 범위를 결정한다",
+   "status": "active",
+   "code": [
+    "bakerydemo/blog/models.py::BlogIndexPage",
+    "bakerydemo/breads/models.py::BreadsIndexPage",
+    "bakerydemo/locations/models.py::LocationsIndexPage",
+    "bakerydemo/search/views.py::search",
+    "bakerydemo/base/templatetags/navigation_tags.py::top_menu",
+    "bakerydemo/base/templatetags/navigation_tags.py::top_menu_children",
+    "bakerydemo/base/templatetags/navigation_tags.py::has_menu_children",
+    "bakerydemo/api.py"
+   ]
+  },
+  "F-SEARCH-001": {
+   "name": "검색 결과",
+   "status": "active",
+   "code": [
+    "bakerydemo/search/views.py",
+    "bakerydemo/templates/search/search_results.html",
+    "bakerydemo/blog/models.py::BlogPage",
+    "bakerydemo/breads/models.py::BreadPage",
+    "bakerydemo/locations/models.py::LocationPage"
+   ]
+  },
+  "F-SEARCH-002": {
+   "name": "검색 결과 페이지 나누기(10건씩)",
+   "status": "active",
+   "code": [
+    "bakerydemo/search/views.py",
+    "bakerydemo/templates/search/search_results.html"
+   ]
+  },
+  "F-SEARCH-003": {
+   "name": "검색어 없음 · 결과 없음 안내",
+   "status": "active",
+   "code": [
+    "bakerydemo/search/views.py",
+    "bakerydemo/templates/search/search_results.html"
+   ]
+  },
+  "F-SEARCH-004": {
+   "name": "검색어 기록",
+   "status": "active",
+   "code": [
+    "bakerydemo/search/views.py"
+   ]
+  }
+ },
+ "tests": {
+  "T-ADMIN-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-ADMIN-001"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.AdminTests.test_login_page_is_public"
+  },
+  "T-ADMIN-002-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-ADMIN-002"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.AdminTests.test_dashboard_and_page_explorer"
+  },
+  "T-ADMIN-002-FUNC-002": {
+   "status": "active",
+   "features": [
+    "F-ADMIN-002"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.AdminTests.test_edit_form_opens_for_every_page_type"
+  },
+  "T-ADMIN-005-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-ADMIN-005"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.AdminTests.test_custom_menus_present"
+  },
+  "T-ADMIN-005-FUNC-002": {
+   "status": "active",
+   "features": [
+    "F-ADMIN-005"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.AdminTests.test_registered_list_screens"
+  },
+  "T-ADMIN-007-FUNC-003": {
+   "status": "active",
+   "features": [
+    "F-ADMIN-007",
+    "F-ADMIN-008"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.AdminTests.test_images_and_search_promotions_screens"
+  },
+  "T-API-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-API-001"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.ApiTests.test_pages_endpoint"
+  },
+  "T-API-001-FUNC-002": {
+   "status": "active",
+   "features": [
+    "F-API-001"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.ApiTests.test_type_filter_and_detail"
+  },
+  "T-API-001-FUNC-010": {
+   "status": "active",
+   "features": [
+    "F-API-001"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.ApiTests.test_limit_cap"
+  },
+  "T-API-002-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-API-002"
+   ],
+   "locator": "bakerydemo.tests.test_api_and_admin.ApiTests.test_images_and_documents"
+  },
+  "T-BLOG-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-BLOG-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BlogTests.test_posts_listed_newest_first"
+  },
+  "T-BLOG-003-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-BLOG-003"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BlogTests.test_tag_archive_filters_posts"
+  },
+  "T-BLOG-003-FUNC-004": {
+   "status": "active",
+   "features": [
+    "F-BLOG-003",
+    "F-NAV-006"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BlogTests.test_unknown_or_empty_tag_redirects_to_index"
+  },
+  "T-BLOG-004-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-BLOG-004",
+    "F-BLOG-002"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BlogTests.test_post_shows_tags"
+  },
+  "T-BREAD-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-BREAD-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BreadsTests.test_index_lists_all_breads_on_one_page"
+  },
+  "T-BREAD-002-FUNC-008": {
+   "status": "active",
+   "features": [
+    "F-BREAD-002"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BreadsTests.test_pagination_edge_cases_still_render"
+  },
+  "T-BREAD-003-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-BREAD-003"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.BreadsTests.test_bread_detail_shows_origin_type_and_ingredients"
+  },
+  "T-FORM-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-FORM-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.ContactFormTests.test_form_renders_all_fields"
+  },
+  "T-FORM-002-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-FORM-002"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.ContactFormTests.test_valid_submission_stores_and_shows_thanks"
+  },
+  "T-FORM-003-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-FORM-003"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.ContactFormTests.test_invalid_submission_is_rejected_with_errors"
+  },
+  "T-GALLERY-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-GALLERY-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.GalleryTests.test_gallery_shows_images_of_its_collection"
+  },
+  "T-HOME-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-HOME-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_home_page"
+  },
+  "T-LOCATION-001-FUNC-004": {
+   "status": "active",
+   "features": [
+    "F-LOCATION-001",
+    "F-LOCATION-002"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.LocationTests.test_every_location_renders"
+  },
+  "T-LOCATION-002-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-LOCATION-002",
+    "F-LOCATION-003"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.LocationTests.test_location_detail_context_and_hours"
+  },
+  "T-NAV-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-NAV-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_main_menu_links_to_top_sections"
+  },
+  "T-NAV-001-FUNC-008": {
+   "status": "active",
+   "features": [
+    "F-NAV-001",
+    "F-PAGE-001",
+    "F-BREAD-001",
+    "F-BLOG-001",
+    "F-LOCATION-001",
+    "F-GALLERY-001",
+    "F-FORM-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_known_urls"
+  },
+  "T-NAV-002-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-NAV-002"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_main_menu_shows_child_pages_in_a_dropdown"
+  },
+  "T-NAV-003-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-NAV-003",
+    "F-NAV-004"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_inner_page_has_breadcrumbs_and_footer"
+  },
+  "T-NAV-005-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-NAV-005"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_header_search_form"
+  },
+  "T-NAV-007-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-NAV-007"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_unknown_url_is_404"
+  },
+  "T-NAV-008-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-NAV-008",
+    "F-PAGE-003"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_sitemap_lists_every_live_page"
+  },
+  "T-OPS-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-OPS-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_site_has_expected_page_inventory"
+  },
+  "T-PAGE-001-FUNC-004": {
+   "status": "active",
+   "features": [
+    "F-HOME-001",
+    "F-HOME-003",
+    "F-PAGE-001",
+    "F-PAGE-002",
+    "F-BREAD-001",
+    "F-BREAD-003",
+    "F-BLOG-001",
+    "F-BLOG-004",
+    "F-LOCATION-001",
+    "F-LOCATION-002",
+    "F-GALLERY-001",
+    "F-FORM-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.PageServingTests.test_every_live_page_renders"
+  },
+  "T-SEARCH-001-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-SEARCH-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.SearchTests.test_search_finds_content_and_echoes_query"
+  },
+  "T-SEARCH-001-FUNC-010": {
+   "status": "active",
+   "features": [
+    "F-SEARCH-001"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.SearchTests.test_search_is_limited_to_content_types"
+  },
+  "T-SEARCH-002-FUNC-007": {
+   "status": "active",
+   "features": [
+    "F-SEARCH-002"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.SearchTests.test_search_pagination_edge_cases"
+  },
+  "T-SEARCH-003-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-SEARCH-003"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.SearchTests.test_search_without_query_or_hits"
+  },
+  "T-SEARCH-004-FUNC-001": {
+   "status": "active",
+   "features": [
+    "F-SEARCH-004"
+   ],
+   "locator": "bakerydemo.tests.test_public_site.SearchTests.test_search_records_query_hit"
+  }
+ },
+ "rules": {
+  "ignore": [
+   "docs/*",
+   "*.md",
+   "LICENSE",
+   ".gitignore",
+   ".gitattributes",
+   ".dockerignore",
+   ".gitpod*",
+   ".travis.yml",
+   "Vagrantfile",
+   "vagrant/*",
+   "stellar.yaml",
+   "setup.cfg",
+   "contributing.md",
+   ".claude/*",
+   "tools/*",
+   "*/__init__.py",
+   "__init__.py",
+   "bakerydemo/media/.gitignore",
+   "bakerydemo/templates/search/search_box.html",
+   "bakerydemo/templates/tags/table_of_contents_menu.html",
+   "bakerydemo/templates/tags/sidebar_menu.html"
+  ],
+  "global": [
+   "bakerydemo/settings/base.py",
+   "bakerydemo/settings/dev.py",
+   "bakerydemo/urls.py",
+   "manage.py",
+   "requirements.txt",
+   "requirements/*",
+   "*/migrations/*",
+   "bakerydemo/base/fixtures/*",
+   "bakerydemo/tests/base_case.py",
+   "bakerydemo/tests/traceability.py"
+  ],
+  "harness": [
+   "tools/*",
+   "docs/traceability/*"
+  ],
+  "notes": {
+   "ignore": "documentation, repository metadata, harness (own tests), unused templates (referenced nowhere, checked 2026-12-10)",
+   "global": "files whose effect reaches every feature or cannot be narrowed; a change runs the full regression"
+  }
+ }
+}

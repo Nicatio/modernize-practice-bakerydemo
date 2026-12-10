@@ -1007,6 +1007,19 @@ Case(id="T-BREAD-002-FUNC-001", kind="boundary",
 | 비정상 | **5.2를 거치지 않고 6.0으로** migrate | 검색 기록이 사라짐 | ✅ | T-OPS-004-REG-003 |
 | 정상 | 갱신된 DB로 서버 기동 후 주요 URL 12종 | 모두 200, `/nonexistent/`만 404 | ✅ | T-OPS-004-INT-002 |
 
+### 4.13 기존 테스트에 발급한 ID — 위 케이스 표에 맞는 행이 없던 6건
+
+기존 테스트 38개에 ID를 붙이는 과정에서, 위 표의 예약 ID로 설명되지 않는 테스트 6개에 같은 기능 아래 번호를 이어서 발급했다. 나머지 32개는 위 표의 `🧪` 행 ID를 그대로 썼다. 전체 대응은 `docs/traceability/registry.json`.
+
+| 구분 | 테스트가 하는 일 | 대상 기능 | 근거 | 케이스 |
+|---|---|---|---|---|
+| 정상 | 공개된 모든 페이지가 200으로 열린다(예제 데이터 30개) | PAGE-001 외 11개 | ✅🧪 | T-PAGE-001-FUNC-004 |
+| 정상 | 주요 URL 7종이 기대한 페이지 유형으로 응답한다 | NAV-001 외 6개 | ✅🧪 | T-NAV-001-FUNC-008 |
+| 비정상 | 빵 목록의 `?page=` 비정상 값에도 200 | BREAD-002 | ✅🧪 | T-BREAD-002-FUNC-008 |
+| 정상 | 모든 위치 페이지가 200으로 열린다 | LOCATION-001, 002 | ✅🧪 | T-LOCATION-001-FUNC-004 |
+| 비정상 | 검색 결과의 `?page=` 비정상 값에도 200 | SEARCH-002 | ✅🧪 | T-SEARCH-002-FUNC-007 |
+| 정상 | 이미지·문서·리다이렉트·사이트·폼·스니펫 관리 화면이 200 | ADMIN-007, 008 | ✅🧪 | T-ADMIN-007-FUNC-003 |
+
 ---
 
 ## 5. 기능 간 연계와 데이터 정합성
@@ -1071,50 +1084,50 @@ Case(id="T-BREAD-002-FUNC-001", kind="boundary",
 | 아직 실행하지 않음 | ADMIN-001 로그인 정상·실패·로그아웃, ADMIN-004 오류 경로, ADMIN-006·007 추가·수정·삭제, API-003 쓰기 거부, OPS-001 중복 실행 | 구현 단계에서 먼저 실행해 현재 동작을 확인 |
 | 요청 하나로는 확인 못 함 | NAV-006 메시지 소멸, ADMIN-003 직접 POST 거부 | 세션이 유지되는 다중 요청 테스트 |
 
-## 8. 현재 테스트 → 기능 대응 (매핑 단계의 입력)
+## 8. 현재 테스트 → 기능 대응
 
-현재 테스트 38개가 기능 중 어디를 고정하는지다. **매핑 단계에서 이 표를 기계가 읽는 파일로 옮긴다.** (표는 테스트 파일을 읽어 만들었다. 기능 대응은 테스트가 검증하는 단언을 보고 정했다.)
+기존 테스트 38개는 ID와 대상 기능을 코드(`@test_id`, `@covers`)와 `docs/traceability/registry.json`에 기록했다. 아래 표는 레지스트리에서 생성한 것이다(수정은 레지스트리에서). 점검은 `python3 tools/harness.py validate`.
 
-| 파일 · 클래스 | 테스트 | 기능 |
+| 테스트 ID | 테스트(파일 · 클래스 · 함수) | 검증하는 기능 |
 |---|---|---|
-| `test_public_site.py` · `PageServingTests` | `test_site_has_expected_page_inventory` | OPS-001 |
-| `test_public_site.py` · `PageServingTests` | `test_every_live_page_renders` | HOME-001, HOME-003, PAGE-001, PAGE-002, BREAD-001, BREAD-003, BLOG-001, BLOG-004, LOCATION-001, LOCATION-002, GALLERY-001, FORM-001 |
-| `test_public_site.py` · `PageServingTests` | `test_known_urls` | NAV-001, PAGE-001, BREAD-001, BLOG-001, LOCATION-001, GALLERY-001, FORM-001 |
-| `test_public_site.py` · `PageServingTests` | `test_unknown_url_is_404` | NAV-007 |
-| `test_public_site.py` · `PageServingTests` | `test_home_page` | HOME-001 |
-| `test_public_site.py` · `PageServingTests` | `test_main_menu_links_to_top_sections` | NAV-001 |
-| `test_public_site.py` · `PageServingTests` | `test_main_menu_shows_child_pages_in_a_dropdown` | NAV-002 |
-| `test_public_site.py` · `PageServingTests` | `test_inner_page_has_breadcrumbs_and_footer` | NAV-003, NAV-004 |
-| `test_public_site.py` · `PageServingTests` | `test_sitemap_lists_every_live_page` | NAV-008, PAGE-003 |
-| `test_public_site.py` · `PageServingTests` | `test_header_search_form` | NAV-005 |
-| `test_public_site.py` · `BreadsTests` | `test_index_lists_all_breads_on_one_page` | BREAD-001 |
-| `test_public_site.py` · `BreadsTests` | `test_pagination_edge_cases_still_render` | BREAD-002 |
-| `test_public_site.py` · `BreadsTests` | `test_bread_detail_shows_origin_type_and_ingredients` | BREAD-003 |
-| `test_public_site.py` · `BlogTests` | `test_posts_listed_newest_first` | BLOG-001 |
-| `test_public_site.py` · `BlogTests` | `test_post_shows_tags` | BLOG-004, BLOG-002 |
-| `test_public_site.py` · `BlogTests` | `test_tag_archive_filters_posts` | BLOG-003 |
-| `test_public_site.py` · `BlogTests` | `test_unknown_or_empty_tag_redirects_to_index` | BLOG-003, NAV-006 |
-| `test_public_site.py` · `LocationTests` | `test_location_detail_context_and_hours` | LOCATION-002, LOCATION-003 |
-| `test_public_site.py` · `LocationTests` | `test_every_location_renders` | LOCATION-001, LOCATION-002 |
-| `test_public_site.py` · `GalleryTests` | `test_gallery_shows_images_of_its_collection` | GALLERY-001 |
-| `test_public_site.py` · `SearchTests` | `test_search_finds_content_and_echoes_query` | SEARCH-001 |
-| `test_public_site.py` · `SearchTests` | `test_search_is_limited_to_content_types` | SEARCH-001 |
-| `test_public_site.py` · `SearchTests` | `test_search_without_query_or_hits` | SEARCH-003 |
-| `test_public_site.py` · `SearchTests` | `test_search_pagination_edge_cases` | SEARCH-002 |
-| `test_public_site.py` · `SearchTests` | `test_search_records_query_hit` | SEARCH-004 |
-| `test_public_site.py` · `ContactFormTests` | `test_form_renders_all_fields` | FORM-001 |
-| `test_public_site.py` · `ContactFormTests` | `test_valid_submission_stores_and_shows_thanks` | FORM-002 |
-| `test_public_site.py` · `ContactFormTests` | `test_invalid_submission_is_rejected_with_errors` | FORM-003 |
-| `test_api_and_admin.py` · `ApiTests` | `test_pages_endpoint` | API-001 |
-| `test_api_and_admin.py` · `ApiTests` | `test_type_filter_and_detail` | API-001 |
-| `test_api_and_admin.py` · `ApiTests` | `test_limit_cap` | API-001 |
-| `test_api_and_admin.py` · `ApiTests` | `test_images_and_documents` | API-002 |
-| `test_api_and_admin.py` · `AdminTests` | `test_login_page_is_public` | ADMIN-001 |
-| `test_api_and_admin.py` · `AdminTests` | `test_dashboard_and_page_explorer` | ADMIN-002 |
-| `test_api_and_admin.py` · `AdminTests` | `test_edit_form_opens_for_every_page_type` | ADMIN-002 |
-| `test_api_and_admin.py` · `AdminTests` | `test_custom_menus_present` | ADMIN-005 |
-| `test_api_and_admin.py` · `AdminTests` | `test_registered_list_screens` | ADMIN-005 |
-| `test_api_and_admin.py` · `AdminTests` | `test_images_and_search_promotions_screens` | ADMIN-007, ADMIN-008 |
+| T-ADMIN-001-FUNC-001 | `test_api_and_admin.py` · `AdminTests` · `test_login_page_is_public` | ADMIN-001 |
+| T-ADMIN-002-FUNC-001 | `test_api_and_admin.py` · `AdminTests` · `test_dashboard_and_page_explorer` | ADMIN-002 |
+| T-ADMIN-002-FUNC-002 | `test_api_and_admin.py` · `AdminTests` · `test_edit_form_opens_for_every_page_type` | ADMIN-002 |
+| T-ADMIN-005-FUNC-001 | `test_api_and_admin.py` · `AdminTests` · `test_custom_menus_present` | ADMIN-005 |
+| T-ADMIN-005-FUNC-002 | `test_api_and_admin.py` · `AdminTests` · `test_registered_list_screens` | ADMIN-005 |
+| T-ADMIN-007-FUNC-003 | `test_api_and_admin.py` · `AdminTests` · `test_images_and_search_promotions_screens` | ADMIN-007, ADMIN-008 |
+| T-API-001-FUNC-001 | `test_api_and_admin.py` · `ApiTests` · `test_pages_endpoint` | API-001 |
+| T-API-001-FUNC-002 | `test_api_and_admin.py` · `ApiTests` · `test_type_filter_and_detail` | API-001 |
+| T-API-001-FUNC-010 | `test_api_and_admin.py` · `ApiTests` · `test_limit_cap` | API-001 |
+| T-API-002-FUNC-001 | `test_api_and_admin.py` · `ApiTests` · `test_images_and_documents` | API-002 |
+| T-BLOG-001-FUNC-001 | `test_public_site.py` · `BlogTests` · `test_posts_listed_newest_first` | BLOG-001 |
+| T-BLOG-003-FUNC-001 | `test_public_site.py` · `BlogTests` · `test_tag_archive_filters_posts` | BLOG-003 |
+| T-BLOG-003-FUNC-004 | `test_public_site.py` · `BlogTests` · `test_unknown_or_empty_tag_redirects_to_index` | BLOG-003, NAV-006 |
+| T-BLOG-004-FUNC-001 | `test_public_site.py` · `BlogTests` · `test_post_shows_tags` | BLOG-004, BLOG-002 |
+| T-BREAD-001-FUNC-001 | `test_public_site.py` · `BreadsTests` · `test_index_lists_all_breads_on_one_page` | BREAD-001 |
+| T-BREAD-002-FUNC-008 | `test_public_site.py` · `BreadsTests` · `test_pagination_edge_cases_still_render` | BREAD-002 |
+| T-BREAD-003-FUNC-001 | `test_public_site.py` · `BreadsTests` · `test_bread_detail_shows_origin_type_and_ingredients` | BREAD-003 |
+| T-FORM-001-FUNC-001 | `test_public_site.py` · `ContactFormTests` · `test_form_renders_all_fields` | FORM-001 |
+| T-FORM-002-FUNC-001 | `test_public_site.py` · `ContactFormTests` · `test_valid_submission_stores_and_shows_thanks` | FORM-002 |
+| T-FORM-003-FUNC-001 | `test_public_site.py` · `ContactFormTests` · `test_invalid_submission_is_rejected_with_errors` | FORM-003 |
+| T-GALLERY-001-FUNC-001 | `test_public_site.py` · `GalleryTests` · `test_gallery_shows_images_of_its_collection` | GALLERY-001 |
+| T-HOME-001-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_home_page` | HOME-001 |
+| T-LOCATION-001-FUNC-004 | `test_public_site.py` · `LocationTests` · `test_every_location_renders` | LOCATION-001, LOCATION-002 |
+| T-LOCATION-002-FUNC-001 | `test_public_site.py` · `LocationTests` · `test_location_detail_context_and_hours` | LOCATION-002, LOCATION-003 |
+| T-NAV-001-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_main_menu_links_to_top_sections` | NAV-001 |
+| T-NAV-001-FUNC-008 | `test_public_site.py` · `PageServingTests` · `test_known_urls` | NAV-001, PAGE-001, BREAD-001, BLOG-001, LOCATION-001, GALLERY-001, FORM-001 |
+| T-NAV-002-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_main_menu_shows_child_pages_in_a_dropdown` | NAV-002 |
+| T-NAV-003-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_inner_page_has_breadcrumbs_and_footer` | NAV-003, NAV-004 |
+| T-NAV-005-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_header_search_form` | NAV-005 |
+| T-NAV-007-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_unknown_url_is_404` | NAV-007 |
+| T-NAV-008-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_sitemap_lists_every_live_page` | NAV-008, PAGE-003 |
+| T-OPS-001-FUNC-001 | `test_public_site.py` · `PageServingTests` · `test_site_has_expected_page_inventory` | OPS-001 |
+| T-PAGE-001-FUNC-004 | `test_public_site.py` · `PageServingTests` · `test_every_live_page_renders` | HOME-001, HOME-003, PAGE-001, PAGE-002, BREAD-001, BREAD-003, BLOG-001, BLOG-004, LOCATION-001, LOCATION-002, GALLERY-001, FORM-001 |
+| T-SEARCH-001-FUNC-001 | `test_public_site.py` · `SearchTests` · `test_search_finds_content_and_echoes_query` | SEARCH-001 |
+| T-SEARCH-001-FUNC-010 | `test_public_site.py` · `SearchTests` · `test_search_is_limited_to_content_types` | SEARCH-001 |
+| T-SEARCH-002-FUNC-007 | `test_public_site.py` · `SearchTests` · `test_search_pagination_edge_cases` | SEARCH-002 |
+| T-SEARCH-003-FUNC-001 | `test_public_site.py` · `SearchTests` · `test_search_without_query_or_hits` | SEARCH-003 |
+| T-SEARCH-004-FUNC-001 | `test_public_site.py` · `SearchTests` · `test_search_records_query_hit` | SEARCH-004 |
 
 **현재 테스트가 하나도 닿지 않는 기능 11개**(추후 가장 먼저 테스트를 만들 후보): F-HOME-002, F-HOME-004, F-NAV-009, F-LOCATION-004, F-API-003, F-ADMIN-003, F-ADMIN-004, F-ADMIN-006, F-OPS-002, F-OPS-003, F-OPS-004.
 
@@ -1125,22 +1138,22 @@ Case(id="T-BREAD-002-FUNC-001", kind="boundary",
 | 도메인 | 기능 | 케이스(예약) | ✅ 실행 확인 | 📖 코드 근거 | ❓ 미확인 | 🧪 기존 테스트가 이미 고정 | ⚠ 의심 동작 포함 |
 |---|---|---|---|---|---|---|---|
 | HOME | 4 | 16 | 5 | 6 | 4 | 2 | 0 |
-| NAV | 9 | 37 | 28 | 7 | 2 | 6 | 1 |
-| PAGE | 3 | 15 | 4 | 6 | 5 | 1 | 0 |
-| BREAD | 3 | 19 | 7 | 9 | 2 | 3 | 0 |
+| NAV | 9 | 38 | 29 | 7 | 2 | 7 | 1 |
+| PAGE | 3 | 16 | 5 | 6 | 5 | 2 | 0 |
+| BREAD | 3 | 20 | 8 | 9 | 2 | 4 | 0 |
 | BLOG | 4 | 26 | 15 | 9 | 2 | 5 | 3 |
-| LOCATION | 4 | 25 | 14 | 11 | 1 | 2 | 6 |
+| LOCATION | 4 | 26 | 15 | 11 | 1 | 3 | 6 |
 | GALLERY | 1 | 6 | 2 | 2 | 1 | 1 | 0 |
-| SEARCH | 4 | 26 | 13 | 8 | 3 | 3 | 0 |
+| SEARCH | 4 | 27 | 14 | 8 | 3 | 4 | 0 |
 | FORM | 3 | 18 | 15 | 2 | 1 | 2 | 1 |
 | API | 3 | 32 | 29 | 1 | 2 | 6 | 0 |
-| ADMIN | 8 | 49 | 22 | 3 | 26 | 6 | 0 |
+| ADMIN | 8 | 50 | 23 | 3 | 26 | 7 | 0 |
 | OPS | 4 | 24 | 16 | 3 | 5 | 0 | 4 |
-| **합계** | **50** | **293** | **170** | **67** | **54** | **37** | **15** |
+| **합계** | **50** | **299** | **176** | **67** | **54** | **43** | **15** |
 
-- 케이스 유형: FUNC 220, INT 41, REG 10, SEC 22
+- 케이스 유형: FUNC 226, INT 41, REG 10, SEC 22
 - 근거 표시는 한 케이스에 여러 개가 겹칠 수 있어 합이 케이스 수와 같지 않다.
-- **케이스는 "예약"일 뿐**이다. 아직 어떤 케이스도 테스트로 구현되지 않았고, ID 발급 대장에도 등록되지 않았다.
+- **발급된(코드와 레지스트리에 있는) 테스트 ID는 기존 테스트 38개뿐**이고 나머지 케이스는 "예약"이다.
 
 ### 9.2 자체 검토 결과
 
@@ -1148,10 +1161,10 @@ Case(id="T-BREAD-002-FUNC-001", kind="boundary",
 |---|---|---|
 | 기능 ID 형식·유일성 | 정규식(`glossary.json`)과 중복 검사 | 위반 0, 중복 0 (50개) |
 | 도메인 번호 연속성 | 도메인별 001부터 빠짐없이 | 빠짐 0 |
-| 케이스 ID 형식·유일성·참조 | 정규식, 중복, 케이스가 가리키는 기능 존재 | 위반 0, 중복 0, 끊어진 참조 0 (293개) |
+| 케이스 ID 형식·유일성·참조 | 정규식, 중복, 케이스가 가리키는 기능 존재 | 위반 0, 중복 0, 끊어진 참조 0 (299개) |
 | 기능마다 케이스 1개 이상 | 계산 | 누락 0 |
 | 본문에서 언급한 기능 ID | 정의되지 않은 참조 검사 | 0 |
-| 기존 테스트 38개가 §8 표에 모두 있음 | 테스트 파일을 파싱해 대조 | 누락 0 |
+| 기존 테스트 38개가 §8 표에 모두 있음 | 하네스 `validate`가 테스트 파일(AST)과 레지스트리를 대조 | 누락 0 |
 | 누락된 기능 | 코드(URL·모델·뷰·템플릿 태그·훅·명령·설정)와 화면을 기능에 대응해 점검 | 아래 §9.3 |
 | 중복 기능 | 같은 동작을 두 번 정의했는지 | 없음. 단 NAV-005(검색 폼)와 SEARCH-001은 입구와 결과로 분리 |
 | 데이터 구축 가능성 | 각 기능이 요구하는 상태를 §3의 Factory·Fixture로 만들 수 있는지 | 가능. 어려운 곳: 임베드(외부 접속), 시각 고정, 브라우저 동작 → §7 |
@@ -1169,6 +1182,6 @@ Case(id="T-BREAD-002-FUNC-001", kind="boundary",
 
 1. **§4 카드의 `F-…` 제목** → 기능 레지스트리(ID, 이름, 도메인, 상태 `active`).
 2. **§4 케이스 표의 `T-…`** → 테스트 레지스트리의 예약 ID.
-3. **§8 표** → 기존 테스트 → 기능 매핑의 시작값.
+3. **§8 표** → (완료) `docs/traceability/registry.json`으로 옮겨 졌다.
 4. **§5 연계표** → `INT` 테스트와 기능 간 의존(영향 범위 계산)의 입력.
 5. **§6·§7** → 사람의 결정이 필요한 항목과 구현 단계의 선행 실행 목록.
