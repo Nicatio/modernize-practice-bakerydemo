@@ -1,5 +1,5 @@
 Django>=4.2,<4.3
 django-dotenv==1.4.1
-wagtail>=6.0,<6.1
+wagtail>=6.4,<6.5
 django-debug-toolbar>=3.2,<4
 wagtail-modeladmin>=2,<3
