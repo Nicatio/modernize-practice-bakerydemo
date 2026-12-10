@@ -1,4 +1,4 @@
-FROM python:3.9-slim
+FROM python:3.12-slim-bookworm
 
 # Install packages needed to run your application (not build deps):
 # We need to recreate the /usr/share/man/man{1..8} directories first because
@@ -9,7 +9,7 @@ RUN set -ex \
         libjpeg62-turbo \
         libpcre3 \
         libpq5 \
-        mime-support \
+        media-types \
         postgresql-client \
         procps \
         zlib1g \
@@ -30,7 +30,7 @@ RUN set -ex \
         zlib1g-dev \
     " \
     && apt-get update && apt-get install -y --no-install-recommends $BUILD_DEPS \
-    && python3.9 -m venv /venv \
+    && python3.12 -m venv /venv \
     && /venv/bin/pip install -U pip \
     && /venv/bin/pip install --no-cache-dir -r /requirements/production.txt \
     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $BUILD_DEPS \
@@ -39,6 +39,8 @@ RUN set -ex \
 RUN mkdir /code/
 WORKDIR /code/
 ADD . /code/
+# Checkouts made on Windows (or with core.filemode=false) lose the executable bit
+RUN chmod +x /code/docker-entrypoint.sh
 EXPOSE 8000
 
 # Add custom environment variables needed by Django or your settings file here:

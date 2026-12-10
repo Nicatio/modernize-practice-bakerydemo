@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-until psql $DATABASE_URL -c '\l'; do
+until psql "$DATABASE_URL" -c 'SELECT 1' > /dev/null; do
   >&2 echo "Postgres is unavailable - sleeping"
   sleep 1
 done
