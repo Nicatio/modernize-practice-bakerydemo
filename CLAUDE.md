@@ -24,7 +24,9 @@
 - 키트 밖 파일 · 전역 설정 · 시스템 Python은 바꾸지 않는다. 서버는 127.0.0.1에만 띄운다(0.0.0.0 금지). 내가 띄운 서버는 내가 끈다.
 - 새 판의 가상환경은 키트의 Python(`../.tools/python/…` 3.12.16)과 uv(`../setup/kituv.py`)로 만든다.
 
-## 명령 모음 (원본 환경)
-- 테스트: `.venv/bin/python manage.py test bakerydemo.tests`
-- 서버: `.venv/bin/python manage.py runserver 127.0.0.1:8040`
+## 명령 모음
+- 현행 환경은 `.venv-312`(Python 3.12.16, `requirements/lock-2026.txt`로 재현). 원본 환경 `.venv`(Python 3.10 · Wagtail 2.16)는 기준선 비교용으로 남겨 둔다.
+- 테스트: `.venv-312/bin/python manage.py test bakerydemo.tests`
+- 서버: `.venv-312/bin/python manage.py runserver 127.0.0.1:8040`
+- 재설치: `python3 ../setup/kituv.py venv .venv-312 --python <키트 3.12>` 후 `python3 ../setup/kituv.py pip install -p .venv-312 -r requirements/lock-2026.txt`
 - 설정: `bakerydemo.settings.dev`(manage.py 기본)
