@@ -1,0 +1,26 @@
+{
+  "language": "korean",
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python manage.py check*)",
+      "Bash(.venv/bin/python manage.py test*)",
+      "Bash(.venv/bin/python manage.py makemigrations --check*)",
+      "Bash(.venv/bin/python manage.py showmigrations*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(git tag*)",
+      "Bash(sudo *)",
+      "Bash(rm -rf *)",
+      "Read(./bakerydemodb)"
+    ]
+  }
+}
