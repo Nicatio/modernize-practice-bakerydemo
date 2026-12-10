@@ -23,7 +23,7 @@
 - 레지스트리: 기능 50 · 테스트 38 · 코드의 테스트 함수 38(불일치 0).
 - 테스트가 없는 활성 기능 11개: F-ADMIN-003, F-ADMIN-004, F-ADMIN-006, F-API-003, F-HOME-002, F-HOME-004, F-LOCATION-004, F-NAV-009, F-OPS-002, F-OPS-003, F-OPS-004.
 - 열린 결정: 의심 동작 S-01~S-22 전부 `결정 대기`.
-- 작업 DB `bakerydemodb`: 2.16 시점 그대로(마이그레이션 185). 기준선 확인 때 검색어 4건(`bread`, `wagtail`, `icelandic`, `zzzz`)과 2026-12-10자 조회수 4행이 기록되어 있다(`FEATURE_CHECKLIST.md` §0.1.1). 이 행들을 지울지는 사용자 결정 대기.
+- 작업 DB `bakerydemodb`: 2.16 시점 그대로(마이그레이션 185). 기준선 확인 때 쌓인 검색어 4건(`bread`, `wagtail`, `icelandic`, `zzzz`)과 2026-12-10자 조회수 4행은 사용자 승인으로 삭제했다(`FEATURE_CHECKLIST.md` §0.1.1). 삭제 후 검색어 3건 · 조회수 3행 · 페이지 31 · 마이그레이션 185 · `integrity_check` ok.
 
 ### 전후 비교용 테스트 결과 스냅샷 (S1 시작 시 채움)
 
