@@ -3,7 +3,7 @@ import re
 from django.core import mail
 from django.urls import reverse
 
-from wagtail.core.models import Page
+from wagtail.models import Page
 
 from bakerydemo.base.models import FormPage, HomePage
 from bakerydemo.blog.models import BlogIndexPage, BlogPage

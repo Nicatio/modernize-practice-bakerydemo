@@ -45,7 +45,7 @@ class AdminTests(SiteTestCase):
         self.assertEqual(self.client.get('/admin/pages/').status_code, 200)
 
     def test_edit_form_opens_for_every_page_type(self):
-        from wagtail.core.models import Page
+        from wagtail.models import Page
         seen = set()
         for page in Page.objects.exclude(depth=1).specific():
             if type(page) in seen:
