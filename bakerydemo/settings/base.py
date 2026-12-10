@@ -54,7 +54,7 @@ INSTALLED_APPS = [
     'wagtail.admin',
     'wagtail.api.v2',
     'wagtail.locales',
-    'wagtail.contrib.modeladmin',
+    'wagtail_modeladmin',
     'wagtail.contrib.routable_page',
     'wagtail.contrib.simple_translation',
     'wagtail',
