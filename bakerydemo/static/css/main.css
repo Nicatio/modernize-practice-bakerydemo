@@ -336,6 +336,14 @@ cite {
 nav {
   margin: 15px 0 5px;
 }
+/* Bootstrap 3 era rule `nav { display: none }` below 768px also hid the breadcrumb band and the
+   pagination; the main menu is shown by its own .collapse toggle. Keep that behaviour explicit. */
+@media (max-width: 767.98px) {
+  .breadcrumb-container,
+  nav[role=pagination] {
+    display: none;
+  }
+}
 #main-navigation {
   padding-left: 0;
 }
