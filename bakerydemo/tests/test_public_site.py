@@ -56,6 +56,18 @@ class PageServingTests(SiteTestCase):
             with self.subTest(href=href):
                 self.assertIn('href="%s"' % href, html)
 
+    def test_main_menu_shows_child_pages_in_a_dropdown(self):
+        # The example data has no sub-menu, so mark two bread pages "show in menus".
+        Page.objects.filter(slug__in=['arepa', 'bagel']).update(show_in_menus=True)
+        html = self.client.get('/').content.decode()
+        self.assertIn('has-submenu', html)
+        submenu = re.search(r'<ul class="dropdown-menu"[^>]*>(.*?)</ul>', html, re.S)
+        self.assertIsNotNone(submenu, 'no dropdown list rendered')
+        self.assertEqual(re.findall(r'href="([^"]+)"', submenu.group(1)), ['/breads/arepa/', '/breads/bagel/'])
+        # the parent link stays clickable and the caret toggles the list (Bootstrap data attribute)
+        self.assertIn('href="/breads/" class="allow-toggle"', html)
+        self.assertRegex(html, r'class="caret-custom dropdown-toggle" data-(bs-)?toggle="dropdown"')
+
     def test_inner_page_has_breadcrumbs_and_footer(self):
         response = self.client.get('/breads/bagel/')
         self.assertContains(response, 'href="/breads/"')
