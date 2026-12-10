@@ -1,0 +1,30 @@
+{
+  "_comment": "Approved vocabulary for feature IDs and test IDs. Add a term here (in its own commit) before using it. Never rename or delete a code that has been used.",
+  "id_formats": {
+    "feature": "^F-([A-Z]{2,8})-([0-9]{3})$",
+    "test": "^T-([A-Z]{2,8})-([0-9]{3})-([A-Z]{3,4})-([0-9]{3})$"
+  },
+  "domains": {
+    "HOME":     {"name": "Home page",                 "scope": "HomePage hero, featured sections (base)"},
+    "NAV":      {"name": "Navigation and layout",     "scope": "main menu, breadcrumbs, footer, header search form, 404, sitemap (base/templatetags, templates/includes)"},
+    "PAGE":     {"name": "Standard page",             "scope": "StandardPage (about) and StreamField blocks (base)"},
+    "BREAD":    {"name": "Breads",                    "scope": "BreadsIndexPage, BreadPage, Country, BreadIngredient, BreadType (breads)"},
+    "BLOG":      {"name": "Blog",                     "scope": "BlogIndexPage, BlogPage, tags, authors (blog)"},
+    "LOCATION": {"name": "Locations",                 "scope": "LocationsIndexPage, LocationPage, operating hours (locations)"},
+    "GALLERY":  {"name": "Gallery",                   "scope": "GalleryPage and the gallery tag (base)"},
+    "SEARCH":   {"name": "Site search",               "scope": "/search/ view and search-query log (search)"},
+    "FORM":     {"name": "Contact form",              "scope": "FormPage, FormField, e-mail submission (base)"},
+    "API":      {"name": "REST API",                  "scope": "/api/v2/ pages, images, documents (bakerydemo/api.py)"},
+    "ADMIN":    {"name": "Editor admin",              "scope": "/admin/ screens, modeladmin menus, snippets (base/wagtail_hooks.py)"},
+    "OPS":      {"name": "Operations",                "scope": "load_initial_data, settings, deployment, static/media serving"}
+  },
+  "test_types": {
+    "FUNC": "Functional: one feature, observed from outside (HTTP response, rendered content, stored data)",
+    "INT":  "Integration: behaviour that spans features or screens (editor change appears on the public site)",
+    "REG":  "Regression: pins a behaviour that broke once or that an upgrade could change",
+    "SEC":  "Permission and access control",
+    "PERF": "Performance or limits (response size, query count, page caps)"
+  },
+  "feature_status": ["active", "retired"],
+  "test_status": ["active", "retired"]
+}

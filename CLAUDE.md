@@ -24,6 +24,14 @@
 - 키트 밖 파일 · 전역 설정 · 시스템 Python은 바꾸지 않는다. 서버는 127.0.0.1에만 띄운다(0.0.0.0 금지). 내가 띄운 서버는 내가 끈다.
 - 새 판의 가상환경은 키트의 Python(`../.tools/python/…` 3.12.16)과 uv(`../setup/kituv.py`)로 만든다.
 
+## 테스트·ID 표준 (상세: `docs/TEST_STANDARDS.md`, 용어: `docs/traceability/glossary.json`)
+- 기능 ID `F-{DOMAIN}-{NNN}`, 테스트 ID `T-{DOMAIN}-{NNN}-{TYPE}-{NNN}`. DOMAIN·TYPE은 용어 사전에 있는 것만 쓰고, 새로 필요하면 사전을 먼저 고쳐 별도 커밋으로 올린 뒤 사람에게 승인받는다.
+- ID는 리팩터링·파일 이동·함수명 변경에도 바꾸지 않고, 삭제 시 `retired`로 남기며, 삭제된 ID를 재사용하지 않는다.
+- 모든 테스트는 대상 기능 ID를 밝히고(`@covers`), 여러 기능이면 매핑 파일에도 다대다로 기록한다. 기능·테스트를 바꾸면 같은 커밋에서 매핑을 고친다.
+- 기능 테스트는 Given–When–Then 주석 3구간, 외부에서 보이는 결과만 단언한다.
+- 데이터는 `SiteTestCase`(기반선) + Factory(변형)로, 같은 흐름의 입력 변형은 케이스 표(Parameterized)로 늘린다. 새 의존성은 추가하지 않는다.
+- 새 테스트를 쓰기 전에 기존 Fixture·Factory·단언 도우미를 먼저 찾아 재사용한다. 중복 구현은 리뷰에서 지적한다.
+
 ## 명령 모음
 - 현행 환경은 `.venv-312`(Python 3.12.16, `requirements/lock-2026.txt`로 재현). 원본 환경 `.venv`(Python 3.10 · Wagtail 2.16)는 기준선 비교용으로 남겨 둔다.
 - 테스트: `.venv-312/bin/python manage.py test bakerydemo.tests`
