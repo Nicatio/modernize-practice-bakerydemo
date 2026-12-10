@@ -16,7 +16,7 @@
         {% if page.get_child_tags %}
             <ul class="blog-tags tags list-inline">
                 {% for tag in page.get_child_tags %}
-                    <li><a href="{{ tag.url }}">{{ tag }}</a></li>
+                    <li class="list-inline-item"><a href="{{ tag.url }}">{{ tag }}</a></li>
                 {% endfor %}
             </ul>
         {% endif %}
@@ -24,7 +24,7 @@
         <div class="row row-eq-height blog-list">
             {% if posts %}
                 {% for blog in posts %}
-                    <li class="col-xs-12 col-sm-6 col-md-3 blog-list-item">
+                    <li class="col-12 col-sm-6 col-md-3 blog-list-item">
                         <a href="{% pageurl blog %}">
                             <div class="image">
                                 {% image blog.image fill-850x450-c50 as image %}
