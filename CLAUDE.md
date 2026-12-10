@@ -31,6 +31,7 @@
 - 모든 테스트는 대상 기능 ID를 밝히고(`@covers`), 여러 기능이면 매핑 파일에도 다대다로 기록한다. 기능·테스트를 바꾸면 같은 커밋에서 매핑을 고친다.
 - 기능 테스트는 Given–When–Then 주석 3구간, 외부에서 보이는 결과만 단언한다.
 - 데이터는 `SiteTestCase`(기반선) + Factory(변형)로, 같은 흐름의 입력 변형은 케이스 표(Parameterized)로 늘린다. 새 의존성은 추가하지 않는다.
+- 매핑은 `docs/traceability/registry.json`(사용법: `docs/traceability/README.md`). 코드·테스트를 바꾸기 전후에 `python3 tools/harness.py impact`로 영향 범위를 보고, 선별 실행은 `harness.py run`. 영향 범위를 확정할 수 없으면 도구가 전체 회귀를 고른다. **병합 전에는 항상 `harness.py gate`(전체 회귀 포함).**
 - 새 테스트를 쓰기 전에 기존 Fixture·Factory·단언 도우미를 먼저 찾아 재사용한다. 중복 구현은 리뷰에서 지적한다.
 
 ## 명령 모음

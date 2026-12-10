@@ -1,0 +1,4 @@
+#!/bin/sh
+# Final merge gate: registry valid, full regression, system checks, no pending migrations.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec python3 tools/harness.py gate

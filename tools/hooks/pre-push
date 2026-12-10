@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed with: python3 tools/harness.py install-hooks
+# Full regression before anything leaves the machine.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec python3 tools/harness.py gate
