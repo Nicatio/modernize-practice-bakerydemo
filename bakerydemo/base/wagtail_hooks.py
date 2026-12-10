@@ -16,8 +16,9 @@ INSTALLED_APPS = (
 
 or see https://thegrouchy.dev/general/2015/12/06/wagtail-streamfield-icons.html
 
-This demo project includes the full font-awesome set via CDN in base.html, so the entire
-font-awesome icon set is available to you. Options are at https://fontawesome.com/icons .
+The public site ships Font Awesome 4.7 from static/fontawesome (see includes/head.html).
+The admin only uses Wagtail's built-in SVG icons; custom ones can be added with the
+`register_icons` hook.
 '''
 
 
@@ -40,7 +41,7 @@ class BreadCountryAdmin(ModelAdmin):
 
 class BreadModelAdminGroup(ModelAdminGroup):
     menu_label = 'Bread Categories'
-    menu_icon = 'fa-suitcase'  # change as required
+    menu_icon = 'tag'  # change as required
     menu_order = 200  # will put in 3rd place (000 being 1st, 100 2nd)
     items = (BreadIngredientAdmin, BreadTypeAdmin, BreadCountryAdmin)
 
@@ -48,7 +49,7 @@ class BreadModelAdminGroup(ModelAdminGroup):
 class PeopleModelAdmin(ModelAdmin):
     model = People
     menu_label = 'People'  # ditch this to use verbose_name_plural from model
-    menu_icon = 'fa-users'  # change as required
+    menu_icon = 'group'  # change as required
     list_display = ('first_name', 'last_name', 'job_title', 'thumb_image')
     list_filter = ('job_title', )
     search_fields = ('first_name', 'last_name', 'job_title')
@@ -61,7 +62,7 @@ class FooterTextAdmin(ModelAdmin):
 
 class BakeryModelAdminGroup(ModelAdminGroup):
     menu_label = 'Bakery Misc'
-    menu_icon = 'fa-cutlery'  # change as required
+    menu_icon = 'snippet'  # change as required
     menu_order = 300  # will put in 4th place (000 being 1st, 100 2nd)
     items = (PeopleModelAdmin, FooterTextAdmin)
 
